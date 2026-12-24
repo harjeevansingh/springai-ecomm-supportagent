@@ -38,4 +38,21 @@ public class AgentController {
                 .call()
                 .content();
     }
+
+    @GetMapping("/api/read")
+    public CustomerRequest read(@RequestParam String message) {
+        return chatClient.prompt()
+                .system("Find order Id and topic for this message")
+                .user(message)
+//                .tools(orderTools)
+                .call()
+                .entity(CustomerRequest.class);
+    }
+
+    public enum Topic{
+        ORDER, RETURN, PRODUCT, OTHER
+    }
+    public record CustomerRequest(String orderId, Topic topic) {
+
+    }
 }
